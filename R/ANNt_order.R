@@ -2041,9 +2041,9 @@ ___________________________________________________________________
     #ProbabilidadeTmedia =pt(mean(camadaSaida),
     #                 df=length(camadaSaida)-1, lower.tail = TRUE)
     if (Skew_t[1]=='Yes'){
-      print(paste("Excess Return Probability:", round(ProbabilidadeTmedia_1,2),"%", sep=' '))
+      print(paste("Excess Return Probability:", 100*round(ProbabilidadeTmedia_1,2),"%", sep=' '))
     } else  {
-      print(paste("Excess Return Probability:", round(ProbabilidadeTmedia,2),"%", sep=' '))
+      print(paste("Excess Return Probability:", 100*round(ProbabilidadeTmedia,2),"%", sep=' '))
     }
       # Processing monitoring
 

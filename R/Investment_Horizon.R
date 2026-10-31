@@ -209,7 +209,7 @@ data2 = as.Date.character(Final_Date)
 diferenca_dias = as.numeric(data2-data1)
 Interval = round(diferenca_dias/Frequency,0)
 
-
+#print(paste("Test0:",Final_Date, "If Continue_from"))
 if (Continue_from=='1900-01-01'){
   C_from=1
   Tempo = c(1:Frequency)
@@ -228,6 +228,7 @@ Comparativo_Treynor_Horizon_Anual = matrix(nrow=Frequency, ncol=9)
 
 # Geração da Matriz de comparação dos Retornos
 if(ANNt_Prob[1]=='Yes'){
+#  print(paste("Test1:",Final_Date, "Start if ANNt_Prob is Yes"))
 Comparativo_Rm_Horizon_Anual = matrix(nrow=Frequency, ncol=11)
 Comparativo_RETORNOS_Horizon_Anual = matrix(nrow=Frequency, ncol=11)
 Comparativo_RCum_Horizon_Anual = matrix(nrow=Frequency, ncol=11)
@@ -357,6 +358,10 @@ if (ANNt_Prob[1]=='Yes'){
   Tempo=as.character(rownames(Comparativo_RETORNOS_Horizon_Anual))
 }
 ######################################
+if(Specific_Dates[1]==Final_Date){
+stop(paste("Specifi_Date not can to be the same Final Date:",Final_Date,", please change"))
+
+}
 for (i in (C_from:Frequency)){
   if (length(Specific_Dates)!=1){
     Fim_Train= as.Date.character(Specific_Dates[i])
@@ -389,13 +394,14 @@ for (i in (C_from:Frequency)){
   }
 
   #if ((Return_Cumulative=='Rebalanced' & i>C_from)==TRUE){
+#  print(paste("Test3:",Final_Date, "Start Rebalance and i>1"))
   if ((Return_Cumulative=='Rebalanced'& i>1)==TRUE){
     #if(i>1){
     Final_Date=Specific_Dates[i-1]
     save(Final_Date,file='~/Final_Date_new.rda')
   #}
   }
-
+#  print(paste("Test4:",Final_Date, "Start Import No"))
   if (Import =='No'){
     if(length(which(rownames(scenario_ajustado)==Inicio))==0){
       while(length(which(rownames(scenario_ajustado)==Inicio))==0){
@@ -453,6 +459,7 @@ if(Fun=='S_Out'){
   }
 }
 if(Fun=='Out'){
+ # print(paste("Test:",Final_Date, "Start ANNt_Oliveira_Ceretta_Out"))
   ANNt_Oliveira_Ceretta_Out(Tickers=Tickers_1, RM, Rf, Initial_Date=Inicio, Fim_Train,
                             Final_Date=Final_Date, Periodicity, N_Lags=N_Lags,Hidden=Hidden, Stepmax,
                             Loss=Loss, Learning_Rate=Learning_Rate, Decay=Decay,
