@@ -20,7 +20,7 @@
 #' "Cov2" Covariance 2 use two lambdas.
 #' "BETA" (Binary Excedance & Tail Assessment Matrix) use parameters of skewness and kurtosis;
 #' "CATS" (Convexity & Asymmetric Tail Scoring) use parameters of skewness and kurtosis with higher moments;
-#' "DSR" (Downside Semi-Variance Risk): Directly identifies the strict focus on downside semi-variance (downside risk) relative to the reference point \[\mu _{p}\].
+#' "DSR" (Downside Semi-Variance Risk): Directly identifies the strict focus on downside semi-variance (downside risk) relative to the reference point \[\\mu _{p}\].
 #' "Omega": Use the Omega ratio;
 #' "VaR" use the Value at Risk; "Semi-Var" use semi-variance, and
 #' Lambda (only one Lambda or two Lambdas).

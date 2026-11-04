@@ -88,7 +88,7 @@ ANNt_Oliveira_Ceretta_Out <- function(Tickers, RM, Rf, Initial_Date, Final_Date_
   save(Exclude_ticket, file="~/Exclude_ticket.rda")
   save(ANNt_Prob, file="~/ANNt_Prob.rda")
   save(Order, file="~/Order.rda")
-  print(paste("Test_2:",Final_Date, "Started ANNt_Oliveira_Ceretta_Out"))
+  print(paste("Test, Final Date:",Final_Date, "Started ANNt_Oliveira_Ceretta_Out"))
   Periodo= c('daily','monthly','weekly')
   if(length(which(Periodo==Periodicity))==0){
     stop('This periodicity is not implementedy in this command. Use step by step process starting with the "Assets_series" command!')
@@ -149,6 +149,9 @@ save(X11,file='~/X11.rda')
 if(Order=='Yes'){
 if(Type_ANN=='ANNt'){
   print("Starting ANNt_order Command")
+  print(paste('Initial Date Training: ', Initial_Date))
+  print(paste('Final Date Training: ', Final_Date_Training))
+  print(paste('Final Date Testing: ', Final_Date))
   print(paste('N_Lags: ',N_Lags))
   print(paste('Hidden: ',Hidden))
   print(paste('Stepmax: ',Stepmax))
