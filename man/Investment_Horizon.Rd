@@ -42,7 +42,8 @@ Investment_Horizon(
   Activation_F_Out = "Original",
   Batch_Size = "",
   ANNt_Prob = "No",
-  Delay = "No"
+  Delay = "No",
+  Cost = 0
 )
 }
 \arguments{
@@ -139,6 +140,8 @@ or "No". "No" is the standard.}
 
 \item{Delay}{in portfolio formation or rebalancing. Considers the number of days lag between portfolio creation and investment execution.The default is Delay="No", alternative example: Delay=c('Yes', 5)}
 
+\item{Cost}{Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.}
+
 \item{Initial_Date_Training}{Training series start Date.}
 
 \item{Specific_Date}{Specific dates for the end of training. Used to define
@@ -186,7 +189,8 @@ Download = 'No',
 Skew_t='Yes',
 Bias='No',
 Return_Cumulative='Total',
-Order_Only='No'
+Order_Only='No',
+Cost=0
 )
 ####### Example 2 #######
 Investment_Horizon (c('AAPL','XOM','TSLA','KO', 'F'), '^GSPC', Rf, '2024-01-03', '2024-06-03', '', 2,'daily', Hidden= 5, Stepmax = 7500, Type_ANNt='T8', N_Assets = 3)

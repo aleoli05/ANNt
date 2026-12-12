@@ -3,16 +3,17 @@
 #' Penalize the return of portfolios with the cost transactions
 
 #'@param Cost Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.
+#'@param ANNt_Prob "Yes" or "No"
 #' @examples
 #' Const_transactions(Cost=0.05)
 #' @export
 
-Cost_transactions<-function(Cost=0.05){
+Cost_transactions<-function(Cost=0.05, ANNt_Prob='No'){
   library(stringr)
   library(writexl)
   load('~/Comparativo_RCum_Horizon_Anual.rda')
   Dados_teste=Comparativo_RCum_Horizon_Anual[nrow(Comparativo_RCum_Horizon_Anual):1,]
-  Turnovers('Alls')
+  Turnovers('Alls', ANNt_Prob=ANNt_Prob)
   load('~/Turnovers_Alls.rda')
   Cost_Medio_matrix=matrix(nrow=3,ncol=ncol(Dados_teste))
   colnames(Cost_Medio_matrix)=colnames(Dados_teste)

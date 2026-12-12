@@ -20,8 +20,9 @@ Imports: quantmod, PerformanceAnalytics, magrittr, fBasics, tidyverse, stringr,
     IntroCompFinR
 Remotes: 
     github::rhochreiter/portfolio.optimization,
-    github::arbuzovv/rusquant
+    github::arbuzovv/rusquant,
+    github::r-forge/introcompfinr/pkg/IntroCompFinR
 AdditionalRepositories: 
     http://R-Forge.R-project.org
 Collation: Please cite as: OLIVEIRA, A. S.; CERETTA, P. S. ANNt Package for R. https://github.com/aleoli05/ANNt  
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2

@@ -64,6 +64,7 @@
 #' 2) Linear: Define the linear function activation in the output layer
 #' 3) Activation: Define the Activation function in the output layer specified in the hidden layers
 #' @param Batch_Size Define the length of Batch. Standard is full batch size (Batch gradient descent)
+#' @param Cost Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.
 #' @author Alexandre Silva de Oliveira
 #' @examples
 #' # Specify the assets or "Current_SP500_Tickers" for all S&P 500 assets
@@ -104,7 +105,8 @@
 #' Skew_t='Yes',
 #' Bias='No',
 #' Return_Cumulative='Total',
-#' Order_Only='No'
+#' Order_Only='No',
+#' Cost=0
 #' )
 #' ####### Example 2 #######
 #' Investment_Horizon (c('AAPL','XOM','TSLA','KO', 'F'), '^GSPC', Rf, '2024-01-03', '2024-06-03', '', 2,'daily', Hidden= 5, Stepmax = 7500, Type_ANNt='T8', N_Assets = 3)
@@ -127,7 +129,8 @@ Investment_Horizon <- function(Tickers, RM, Rf, Initial_Date, Final_Date_Trainin
                                Activation_Function='Tangent', Activation_F_Out='Original',
                                Batch_Size='',
                                ANNt_Prob='No',
-                               Delay='No'){
+                               Delay='No',
+                               Cost=0){
   ydev=dev.list()
   if(class(ydev)!="NULL"){
     dev.off()
@@ -1320,7 +1323,8 @@ load('~/ANNt_Prob.rda')
 Plot_Returns_Annualized_Horizon(ANNt_Prob=ANNt_Prob)
 Plot_Cumulative_Returns_Horizon(From_Date='',Until_Date='', ANNt_Prob=ANNt_Prob)
 Portfolio_backtesting_Inv('', '', ANNt_Prob=ANNt_Prob)
-################################################################################
+###############################################################################
+Cost_transactions(Cost=Cost, ANNt_Prob=ANNt_Prob[1])
 Backup_ANNt(Investment='Yes')
 
 }

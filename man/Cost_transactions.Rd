@@ -4,10 +4,12 @@
 \alias{Cost_transactions}
 \title{Cost_transactions}
 \usage{
-Cost_transactions(Cost = 0.05)
+Cost_transactions(Cost = 0.05, ANNt_Prob = "No")
 }
 \arguments{
 \item{Cost}{Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.}
+
+\item{ANNt_Prob}{"Yes" or "No"}
 }
 \description{
 Penalize the return of portfolios with the cost transactions
