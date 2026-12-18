@@ -340,8 +340,8 @@ Portfolio_backtesting <- function(Date_Initial_Backtesting,Date_Final_Backtestin
   sumbacktest[9,7]= round(IS(ANNt_SHARPE),2)
   #sumbacktest[6,7]= round(IS(RetornoMedioMean_Variance_Mkv),4)
   if (ANNt_Prob[1]=='Yes'){
-    sumbacktest[10,7]= round(IS(ANNt_MAX),4)*100
-    sumbacktest[11,7]= round(IS(ANNt_PROB),4)*100
+    sumbacktest[10,7]= round(IS(ANNt_MAX),2)
+    sumbacktest[11,7]= round(IS(ANNt_PROB),2)
   }
 
   sumbacktest[1,8]= round(SortinoRatio_my(Comparativo_RETORNOS[,1]),2)
@@ -354,8 +354,8 @@ Portfolio_backtesting <- function(Date_Initial_Backtesting,Date_Final_Backtestin
   sumbacktest[8,8]= round(SortinoRatio_my(ANNt_MKW),2)
   sumbacktest[9,8]= round(SortinoRatio_my(ANNt_SHARPE),2)
   if (ANNt_Prob[1]=='Yes'){
-    sumbacktest[10,8]= round(SortinoRatio_my(ANNt_MAX),4)*100
-    sumbacktest[11,8]= round(SortinoRatio_my(ANNt_PROB),4)*100
+    sumbacktest[10,8]= round(SortinoRatio_my(ANNt_MAX),2)
+    sumbacktest[11,8]= round(SortinoRatio_my(ANNt_PROB),2)
   }
 
   sumbacktest[1,9]= round(Beta(Comparativo_RETORNOS[,1], Comparativo_RETORNOS[,1]),2)
