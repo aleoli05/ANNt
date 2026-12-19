@@ -612,18 +612,34 @@ ___________________________________________________________________
       if (mean(prev)>0) {
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(prev)-1,ncp = -se, lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                        df=length(prev)-1,ncp = -se + sqrt(length(prev)),
+                                        lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                         df=length(prev)-1,ncp = -se - sqrt(length(prev)),
+                                         lower.tail=FALSE)
         #print(paste("Right asymmetric density (Negative)"))
         #print(paste('3) This is the Probability NeuralNet Prev (+)>0: ',ProbabilidadeTmedia))
       } else {
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(prev)-1,ncp = se, lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                        df=length(prev)-1,ncp = se + sqrt(length(prev)),
+                                        lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                         df=length(prev)-1,ncp = se - sqrt(length(prev)),
+                                         lower.tail=FALSE)
         #print(paste("Left asymmetric density (Positive)"))
         #print(paste('4) This is the Probability NeuralNet Prev (+)<0: ',ProbabilidadeTmedia))
       }
     }}
     if (Asymmetry=='No'){
-      ProbabilidadeTmedia =pt(0.0,
-                              df=length(prev)-1,ncp = 0, lower.tail=FALSE)
+      t_stat <- mean(prev) / (sd(prev) / sqrt(length(prev)))
+      ProbabilidadeTmedia <- pt(t_stat, df = length(prev) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(prev) + sd(prev)) / (sd(prev) / sqrt(length(prev)))
+      ProbabilidadeTmedia_plus_SD <- pt(t_stat_sd, df = length(prev) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(prev) - sd(prev)) / (sd(prev) / sqrt(length(prev)))
+      ProbabilidadeTmedia_minus_SD <- pt(t_stat_sd, df = length(prev) - 1, lower.tail = TRUE)
     }
 
     if (Skew_t[1]=='Yes'){
@@ -1373,18 +1389,34 @@ ___________________________________________________________________
       if ((mean(camadaSaida)>0)==TRUE) {
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(camadaSaida)-1,ncp = -se, lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                        df=length(camadaSaida)-1,ncp = -se + sqrt(length(camadaSaida)),
+                                        lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                         df=length(camadaSaida)-1,ncp = -se - sqrt(length(camadaSaida)),
+                                         lower.tail=FALSE)
         #print(paste('9) This is the Probability Particular camadaSaida (+)>0: ',ProbabilidadeTmedia))
         # cat("Right asymmetric density (Negative)")
       } else {
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(camadaSaida)-1,ncp = se, lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                        df=length(camadaSaida)-1,ncp = se + sqrt(length(camadaSaida)),
+                                        lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                         df=length(camadaSaida)-1,ncp = se - sqrt(length(camadaSaida)),
+                                         lower.tail=FALSE)
         #cat("Left asymmetric density (Positive)")
         #print(paste('10) This is the Probability Particular camadaSaida (+)<0: ',ProbabilidadeTmedia))
       }
     }}
     if (Asymmetry=='No'){
-      ProbabilidadeTmedia =pt(0.0,
-                              df=length(camadaSaida)-1,ncp = 0, lower.tail=FALSE)
+      t_stat <- mean(camadaSaida) / (sd(camadaSaida) / sqrt(length(camadaSaida)))
+      ProbabilidadeTmedia <- pt(t_stat, df = length(camadaSaida) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(camadaSaida) + sd(camadaSaida)) / (sd(camadaSaida) / sqrt(length(camadaSaida)))
+      ProbabilidadeTmedia_plus_SD <- pt(t_stat_sd, df = length(camadaSaida) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(camadaSaida) - sd(camadaSaida)) / (sd(camadaSaida) / sqrt(length(camadaSaida)))
+      ProbabilidadeTmedia_minus_SD <- pt(t_stat_sd, df = length(camadaSaida) - 1, lower.tail = TRUE)
     }
     if (Skew_t[1]=='Yes'){
       tryCatch(
@@ -1726,17 +1758,33 @@ ___________________________________________________________________
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(prevPredict)-1,ncp = -se,
                                 lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                        df=length(prevPredict)-1,ncp = -se + sqrt(length(prevPredict)),
+                                        lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                         df=length(prevPredict)-1,ncp = -se- sqrt(length(prevPredict)),
+                                         lower.tail=FALSE)
         #cat("Right asymmetric density (Negative)")
       } else {
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(prevPredict)-1,ncp = se,
                                 lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                        df=length(prevPredict)-1,ncp = se + sqrt(length(prevPredict)),
+                                        lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                         df=length(prevPredict)-1,ncp = se- sqrt(length(prevPredict)),
+                                         lower.tail=FALSE)
         #cat("Left asymmetric density (Positive)")
       }
     }}
     if (Asymmetry=='No'){
-      ProbabilidadeTmedia =pt(0.0,
-                              df=length(prevPredict)-1,ncp = 0, lower.tail=FALSE)
+      t_stat <- mean(prevPredict) / (sd(prevPredict) / sqrt(length(prevPredict)))
+      ProbabilidadeTmedia <- pt(t_stat, df = length(prevPredict) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(prevPredict) + sd(prevPredict)) / (sd(prevPredict) / sqrt(length(prevPredict)))
+      ProbabilidadeTmedia_plus_SD <- pt(t_stat_sd, df = length(prevPredict) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(prevPredict) - sd(prevPredict)) / (sd(prevPredict) / sqrt(length(prevPredict)))
+      ProbabilidadeTmedia_minus_SD <- pt(t_stat_sd, df = length(prevPredict) - 1, lower.tail = TRUE)
     }
     if (Skew_t[1]=='Yes'){
       tryCatch(
@@ -1936,17 +1984,33 @@ ___________________________________________________________________
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(camadaSaidaPredict)-1,ncp = -se,
                                 lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                        df=length(camadaSaidaPredict)-1,ncp = -se + sqrt(length(camadaSaidaPredict)),
+                                        lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                         df=length(camadaSaidaPredict)-1,ncp = -se- sqrt(length(camadaSaidaPredict)),
+                                         lower.tail=FALSE)
         print(paste("Right asymmetric density (Negative)"))
       } else {
         ProbabilidadeTmedia =pt(0.0,
                                 df=length(camadaSaidaPredict)-1,ncp = se,
                                 lower.tail=FALSE)
+        ProbabilidadeTmedia_plus_SD =pt(0.0,
+                                df=length(camadaSaidaPredict)-1,ncp = se + sqrt(length(camadaSaidaPredict)),
+                                lower.tail=FALSE)
+        ProbabilidadeTmedia_minus_SD =pt(0.0,
+                                        df=length(camadaSaidaPredict)-1,ncp = se - sqrt(length(camadaSaidaPredict)),
+                                        lower.tail=FALSE)
         print(paste("Left asymmetric density (Positive)"))
       }
     }}
     if (Asymmetry=='No'){
-      ProbabilidadeTmedia =pt(0.0,
-                              df=length(camadaSaidaPredict)-1,ncp = 0, lower.tail=FALSE)
+      t_stat <- mean(camadaSaidaPredict) / (sd(camadaSaidaPredict) / sqrt(length(camadaSaidaPredict)))
+      ProbabilidadeTmedia <- pt(t_stat, df = length(camadaSaidaPredict) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(camadaSaidaPredict) + sd(camadaSaidaPredict)) / (sd(camadaSaidaPredict) / sqrt(length(camadaSaidaPredict)))
+      ProbabilidadeTmedia_plus_SD <- pt(t_stat_sd, df = length(camadaSaidaPredict) - 1, lower.tail = TRUE)
+      t_stat_sd <- (mean(camadaSaidaPredict) - sd(camadaSaidaPredict)) / (sd(camadaSaidaPredict) / sqrt(length(camadaSaidaPredict)))
+      ProbabilidadeTmedia_minus_SD <- pt(t_stat_sd, df = length(camadaSaidaPredict) - 1, lower.tail = TRUE)
     }
     if (Skew_t[1]=='Yes'){
       tryCatch(
@@ -2150,8 +2214,8 @@ ___________________________________________________________________
     Resultados_Assim_Curtose_Training[17,k]= Prob_Left_1
     Resultados_Assim_Curtose_Training[18,k]= Prob_Right_1
     if (Skew_t[1]=='No'){
-      Resultados_Assim_Curtose_Training[17,k]= sd(camadaSaida)
-      Resultados_Assim_Curtose_Training[18,k]= sd(camadaSaida)
+      Resultados_Assim_Curtose_Training[17,k]= ProbabilidadeTmedia_plus_SD
+      Resultados_Assim_Curtose_Training[18,k]= ProbabilidadeTmedia_minus_SD
     }
 
 
@@ -2175,8 +2239,8 @@ ___________________________________________________________________
     Resultados_Assim_Curtose_Testing[18,k]= Prob_Right
 
     if (Skew_t[1]=='No'){
-      Resultados_Assim_Curtose_Testing[17,k]= sd(camadaSaidaPredict)
-      Resultados_Assim_Curtose_Testing[18,k]= sd(camadaSaidaPredict)
+      Resultados_Assim_Curtose_Testing[17,k]= ProbabilidadeTmedia_plus_SD
+      Resultados_Assim_Curtose_Testing[18,k]= ProbabilidadeTmedia_minus_SD
     }
 
     dev.off() ### Salvando gr?ficos do Ativo dentro Loop
