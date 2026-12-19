@@ -14,7 +14,7 @@
 #' @param Learning_Rate is the Artificial Neural Network learning rate
 #' @param Decay L2 regularization or weight decay, add a penalty term to the loss function. "Yes" or "No.
 #' No" is default. If  "Yes" is necessary inform the lambda or rate of regularization
-#' @param Asymmetry "Negative" or "Positive". Shifts the Probability of the return being greater than the proxy to the right or left, "Negative" or "Positive". Default is to the right, "Negative"
+#' @param Asymmetry "Negative", "Positive", or "No". Shifts the Probability of the return being greater than the proxy to the right or left, "Negative" or "Positive". Default is to the right, "Negative". "No" consider the symmetric distribution.
 #' @param Skew_t Incorporate skew parameter in the Probability: "Yes" or "No". Default is "No".
 #' Second instruction: If central parameter is "Median" or "xi" for location parameter (ξ). Default is "Median".
 #' Third instruction: Number of deviation consider in matrix Probability. Default is 1.
@@ -621,6 +621,11 @@ ___________________________________________________________________
         #print(paste('4) This is the Probability NeuralNet Prev (+)<0: ',ProbabilidadeTmedia))
       }
     }}
+    if (Asymmetry=='No'){
+      ProbabilidadeTmedia =pt(0.0,
+                              df=length(prev)-1,ncp = 0, lower.tail=FALSE)
+    }
+
     if (Skew_t[1]=='Yes'){
       tryCatch(
         expr = {
@@ -1377,6 +1382,10 @@ ___________________________________________________________________
         #print(paste('10) This is the Probability Particular camadaSaida (+)<0: ',ProbabilidadeTmedia))
       }
     }}
+    if (Asymmetry=='No'){
+      ProbabilidadeTmedia =pt(0.0,
+                              df=length(camadaSaida)-1,ncp = 0, lower.tail=FALSE)
+    }
     if (Skew_t[1]=='Yes'){
       tryCatch(
         expr = {
@@ -1725,6 +1734,10 @@ ___________________________________________________________________
         #cat("Left asymmetric density (Positive)")
       }
     }}
+    if (Asymmetry=='No'){
+      ProbabilidadeTmedia =pt(0.0,
+                              df=length(prevPredict)-1,ncp = 0, lower.tail=FALSE)
+    }
     if (Skew_t[1]=='Yes'){
       tryCatch(
         expr = {
@@ -1931,6 +1944,10 @@ ___________________________________________________________________
         print(paste("Left asymmetric density (Positive)"))
       }
     }}
+    if (Asymmetry=='No'){
+      ProbabilidadeTmedia =pt(0.0,
+                              df=length(camadaSaidaPredict)-1,ncp = 0, lower.tail=FALSE)
+    }
     if (Skew_t[1]=='Yes'){
       tryCatch(
         expr = {

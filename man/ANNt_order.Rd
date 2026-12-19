@@ -51,7 +51,7 @@ No" is default. If  "Yes" is necessary inform the lambda or rate of regularizati
 
 \item{Early_Stopping}{= 'No' or 'Yes'. Default is 'No'. If 'Yes' is necessary inform the value}
 
-\item{Asymmetry}{"Negative" or "Positive". Shifts the Probability of the return being greater than the proxy to the right or left, "Negative" or "Positive". Default is to the right, "Negative"}
+\item{Asymmetry}{"Negative", "Positive", or "No". Shifts the Probability of the return being greater than the proxy to the right or left, "Negative" or "Positive". Default is to the right, "Negative". "No" consider the symmetric distribution.}
 
 \item{Skew_t}{Incorporate skew parameter in the Probability: "Yes" or "No". Default is "No".
 Second instruction: If central parameter is "Median" or "xi" for location parameter (ξ). Default is "Median".
