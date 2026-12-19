@@ -2132,6 +2132,10 @@ ___________________________________________________________________
     Resultados_Assim_Curtose_Training[16,k]= Dev_Right_1
     Resultados_Assim_Curtose_Training[17,k]= Prob_Left_1
     Resultados_Assim_Curtose_Training[18,k]= Prob_Right_1
+    if (Skew_t[1]=='No'){
+      Resultados_Assim_Curtose_Training[17,k]= sd(camadaSaida)
+      Resultados_Assim_Curtose_Training[18,k]= sd(camadaSaida)
+    }
 
 
     Resultados_Assim_Curtose_Testing[1,k]=ProbabilidadeTmedia
@@ -2152,6 +2156,11 @@ ___________________________________________________________________
     Resultados_Assim_Curtose_Testing[16,k]= Dev_Right
     Resultados_Assim_Curtose_Testing[17,k]= Prob_Left
     Resultados_Assim_Curtose_Testing[18,k]= Prob_Right
+
+    if (Skew_t[1]=='No'){
+      Resultados_Assim_Curtose_Testing[17,k]= sd(camadaSaidaPredict)
+      Resultados_Assim_Curtose_Testing[18,k]= sd(camadaSaidaPredict)
+    }
 
     dev.off() ### Salvando gr?ficos do Ativo dentro Loop
 
