@@ -43,7 +43,9 @@ Investment_Horizon(
   Batch_Size = "",
   ANNt_Prob = "No",
   Delay = "No",
-  Cost = 0
+  Cost = 0,
+  HHI_Cut = 0.15,
+  RRR_Cut = 1.222
 )
 }
 \arguments{
@@ -142,10 +144,14 @@ or "No". "No" is the standard.}
 
 \item{Cost}{Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.}
 
+\item{RRR_Cut}{is the cut number to determine the diversification}
+
 \item{Initial_Date_Training}{Training series start Date.}
 
 \item{Specific_Date}{Specific dates for the end of training. Used to define
 the investment horizon of portfolios from specific dates.}
+
+\item{HHi_Cut}{is the cut number to determine the Concentration (HH Index)}
 }
 \description{
 Analyzes the return of portfolios with different investment horizons
@@ -190,7 +196,9 @@ Skew_t='Yes',
 Bias='No',
 Return_Cumulative='Total',
 Order_Only='No',
-Cost=0
+Cost=0,
+HHI_Cut=0.15,
+RRR_Cut=1.222
 )
 ####### Example 2 #######
 Investment_Horizon (c('AAPL','XOM','TSLA','KO', 'F'), '^GSPC', Rf, '2024-01-03', '2024-06-03', '', 2,'daily', Hidden= 5, Stepmax = 7500, Type_ANNt='T8', N_Assets = 3)

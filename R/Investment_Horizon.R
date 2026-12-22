@@ -65,6 +65,9 @@
 #' 3) Activation: Define the Activation function in the output layer specified in the hidden layers
 #' @param Batch_Size Define the length of Batch. Standard is full batch size (Batch gradient descent)
 #' @param Cost Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.
+#' @param HHi_Cut is the cut number to determine the Concentration (HH Index)
+#' @param RRR_Cut is the cut number to determine the diversification
+#'
 #' @author Alexandre Silva de Oliveira
 #' @examples
 #' # Specify the assets or "Current_SP500_Tickers" for all S&P 500 assets
@@ -106,31 +109,56 @@
 #' Bias='No',
 #' Return_Cumulative='Total',
 #' Order_Only='No',
-#' Cost=0
+#' Cost=0,
+#' HHI_Cut=0.15,
+#' RRR_Cut=1.222
 #' )
 #' ####### Example 2 #######
 #' Investment_Horizon (c('AAPL','XOM','TSLA','KO', 'F'), '^GSPC', Rf, '2024-01-03', '2024-06-03', '', 2,'daily', Hidden= 5, Stepmax = 7500, Type_ANNt='T8', N_Assets = 3)
 #'
 
 #' @export
-Investment_Horizon <- function(Tickers, RM, Rf, Initial_Date, Final_Date_Training,
-                                Final_Date, Frequency, Periodicity, N_Lags=5, Hidden, Stepmax,
-                                Loss="MSE", Learning_Rate=0.3, Decay='No',
-                                Early_Stopping = 'No',
-                                Asymmetry='Negative', Type_ANNt,
-                                N_Assets,Base='yahoo', Fun='S_Out',
-                                Specific_Dates=Sys.Date(),
-                                Download='Yes',
-                                Import='No',Exclude_ticket='', Type_ANN='ANNt',
-                                Order='Yes', Continue_from='1900-01-01', Skew_t='No',
-                                Bias='No', Return_Cumulative='Total',
-                                Order_Only='No', Convolution='Neutral',
+Investment_Horizon <- function(Tickers,
+                               RM,
+                               Rf,
+                               Initial_Date,
+                               Final_Date_Training,
+                               Final_Date, Frequency,
+                               Periodicity,
+                               N_Lags=5,
+                               Hidden,
+                               Stepmax,
+                               Loss="MSE",
+                               Learning_Rate=0.3,
+                               Decay='No',
+                               Early_Stopping = 'No',
+                               Asymmetry='Negative',
+                               Type_ANNt,
+                               N_Assets,Base='yahoo',
+                               Fun='S_Out',
+                               Specific_Dates=Sys.Date(),
+                               Download='Yes',
+                               Import='No',
+                               Exclude_ticket='',
+                               Type_ANN='ANNt',
+                               Order='Yes',
+                               Continue_from='1900-01-01',
+                               Skew_t='No',
+                               Bias='No',
+                               Return_Cumulative='Total',
+                               Order_Only='No',
+                               Convolution='Neutral',
                                Initialization = 'Original',
-                               Activation_Function='Tangent', Activation_F_Out='Original',
+                               Activation_Function='Tangent',
+                               Activation_F_Out='Original',
                                Batch_Size='',
                                ANNt_Prob='No',
                                Delay='No',
-                               Cost=0){
+                               Cost=0,
+                               HHI_Cut=0.15,
+                               RRR_Cut=1.222
+                               )
+{
   ydev=dev.list()
   if(class(ydev)!="NULL"){
     dev.off()
@@ -1325,6 +1353,13 @@ Plot_Cumulative_Returns_Horizon(From_Date='',Until_Date='', ANNt_Prob=ANNt_Prob)
 Portfolio_backtesting_Inv('', '', ANNt_Prob=ANNt_Prob)
 ###############################################################################
 Cost_transactions(Cost=Cost, ANNt_Prob=ANNt_Prob[1])
+Concentration_Diversification(
+  Bench_mark=RM,
+  Fixed_N=lenght(Tickers),
+  HHI_Cut=HHI_Cut,
+  RRR_Cut=RRR_Cut,
+  ANNt_Prob=ANNt_Prob[1]
+)
 Backup_ANNt(Investment='Yes')
 
 }
