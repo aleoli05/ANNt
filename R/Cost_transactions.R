@@ -31,15 +31,15 @@ Cost_transactions<-function(Cost=0.05, ANNt_Prob='No'){
       h=h+1
     }
   }
-  Cost_Medio_matrix[1,1]=mean(Dados_teste[,1])
+  Cost_Medio_matrix[1,1]=round(mean(Dados_teste[,1]),3)
   Cost_Medio_matrix[2,1]=0
-  Cost_Medio_matrix[3,1]=mean(Dados_teste[,1])
+  Cost_Medio_matrix[3,1]=round(mean(Dados_teste[,1]),3)
   for (i in (2:ncol(Cost_matrix))){
-    Cost_Medio_matrix[1,i]=round(mean(Dados_teste[,i]),2)
+    Cost_Medio_matrix[1,i]=round(mean(Dados_teste[,i]),3)
     Cost_Medio_matrix[2,i]=Turnover_Alls[nrow(Turnover_Alls),i+1]
-    Cost_Medio_matrix[3,i]=round(mean(Cost_matrix[,i]),2)
+    Cost_Medio_matrix[3,i]=round(mean(Cost_matrix[,i]),3)
   }
-  Cost_matrix=as.data.frame(round(Cost_matrix,2))
+  Cost_matrix=as.data.frame(round(Cost_matrix,3))
   Cost_Medio_matrix=as.data.frame(Cost_Medio_matrix)
   save(Cost_matrix,file="~/Cost_matrix.rda")
   t_test= rownames(as.data.frame(Cost_matrix))

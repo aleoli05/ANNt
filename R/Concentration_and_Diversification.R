@@ -231,7 +231,7 @@ analyze_portfolio_from_df <- function(Portfolio_name, df_weights = NULL,
 # 2. CONSOLIDAÇÃO COM ATX PRIME (SEM PESOS) + TODAS AS CARTEIRAS
 # ==============================================================================
 if(ANNt_Prob[1]=='No'){
-results_27w <- rbind(
+Concentration_Diversification <- rbind(
   analyze_portfolio_from_df(Bench_mark,   NULL,           ret_proxy40,     vol_proxy40,     vol_proxy40, fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut, is_benchmark = TRUE)$summary,
   analyze_portfolio_from_df("Markowitz",   Weights_MKW_Horizon,         Comparativo_RETORNOS_Horizon_Anual[,2], Comparativo_Volatility_Horizon_Anual[,2],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut)$summary,
   analyze_portfolio_from_df("Sharpe",      Weights_Sharpe_Horizon,      Comparativo_RETORNOS_Horizon_Anual[,3], Comparativo_Volatility_Horizon_Anual[,3],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut)$summary,
@@ -245,7 +245,7 @@ results_27w <- rbind(
 )
 }
 if(ANNt_Prob[1]=='Yes'){
-  results_27w <- rbind(
+  Concentration_Diversification <- rbind(
     analyze_portfolio_from_df(Bench_mark,   NULL,           ret_proxy40,     vol_proxy40,     vol_proxy40, fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut, is_benchmark = TRUE)$summary,
     analyze_portfolio_from_df("Markowitz",   Weights_MKW_Horizon,         Comparativo_RETORNOS_Horizon_Anual[,2], Comparativo_Volatility_Horizon_Anual[,2],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut)$summary,
     analyze_portfolio_from_df("Sharpe",      Weights_Sharpe_Horizon,      Comparativo_RETORNOS_Horizon_Anual[,3], Comparativo_Volatility_Horizon_Anual[,3],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut)$summary,
@@ -260,11 +260,11 @@ if(ANNt_Prob[1]=='Yes'){
   ) 
 }
 
-print(results_27w, row.names = FALSE)
+print(Concentration_Diversification, row.names = FALSE)
 
 
 
-colnames(results_27w) <- c(
+colnames(Concentration_Diversification) <- c(
   "Portfolio",
   "Rebalances (T)",
   "Assets (Min-Max)",
@@ -279,14 +279,15 @@ colnames(results_27w) <- c(
   "Geom. Sharpe",
   "Resulting Classification"
 )
-View(results_27w)
-write_xlsx(results_27w, "~/Concentration_Diversification.xlsx")
-print(results_27w, row.names = FALSE)
+View(Concentration_Diversification)
+save(Concentration_Diversification, file='/~Concentration_Diversification.rda')
+write_xlsx(Concentration_Diversification, "~/Concentration_Diversification.xlsx")
+print(Concentration_Diversification, row.names = FALSE)
 
 # Para gerar saída pronta para artigo em LaTeX ou Markdown:
 #if (requireNamespace("knitr", quietly = TRUE)) {
 #  cat("\n--- Markdown Table ---\n")
-#  print(knitr::kable(results_27w, format = "markdown", align = "lcccccccc"))
+#  print(knitr::kable(Concentration_Diversification, format = "markdown", align = "lcccccccc"))
 #}
 
 }
