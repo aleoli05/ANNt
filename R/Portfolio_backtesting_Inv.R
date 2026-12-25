@@ -26,7 +26,7 @@ Portfolio_backtesting_Inv <- function(Date_Initial_Backtesting,Date_Final_Backte
   load('~/Comparativo_Volatility_Horizon_Anual.rda')
   load('~/Comparativo_Var_Horizon_Anual.rda')
   load('~/Comparativo_CVar_Horizon_Anual.rda')
-
+  load('~/Return_Cumulative.rda')
 
 
 
@@ -104,7 +104,37 @@ Portfolio_backtesting_Inv <- function(Date_Initial_Backtesting,Date_Final_Backte
       Parameter=Parameter[Corte1:Corte2,]
       attach(as.data.frame(Parameter))
 
+
       sumbacktest_Inv[i,]= round(colMeans(Parameter),3)
+      if (Return_Cumulative=='Total'){
+        N <- nrow(Parameter)
+        n_periodos <- N:1
+        Param_temp <- Parameter
+
+        # 1. Retorno Médio -> mantido original (será obtido diretamente pelo colMeans)
+
+        # 2. Retorno Anualizado -> mantido original (será obtido diretamente pelo colMeans)
+
+        # 3. Retorno Acumulado -> convertido para retorno acumulado médio por período antes do colMeans
+        Param_temp[, 3] <- ((1 + Param_temp[, 3] / 100)^(1 / n_periodos) - 1) * 100
+
+        # 4. Alpha -> mantido original (já está na periodicidade dos retornos da regressão)
+
+        # 5. Sortino -> normalizado para 1 período (comente esta linha se já estiver anualizado)
+        Param_temp[, 5] <- Param_temp[, 5] / sqrt(n_periodos)
+
+        # 6. Treynor -> normalizado para 1 período (comente esta linha se já estiver anualizado)
+        Param_temp[, 6] <- Param_temp[, 6] / n_periodos
+
+        # 7. Beta -> mantido original
+
+        # 8. Value at Risk (VaR) -> mantido original
+
+        # 9. Conditional Value at Risk (CVaR) -> mantido original
+
+        # Salva o resumo final com colMeans
+        sumbacktest_Inv[i, ] <- round(colMeans(Param_temp, na.rm = TRUE), 3)
+      }
 
   }
   Summary_Backtest_Inv = sumbacktest_Inv

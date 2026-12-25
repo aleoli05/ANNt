@@ -76,7 +76,7 @@ library(stringr)
     if (Return_Cumulative=='Rebalanced'){
     Comparativo[i,]=((1+Comparativo_inverso[i,]/100)*(1+Comparativo[i-1,]/100)-1)*100
     } else{
-    Comparativo[i,]=((1+Comparativo_inverso[i,]/100)*(1+Comparativo[i-1,]/100)^(1/2) -1)*100
+    Comparativo[i,]=((1+Comparativo_inverso[i,]/100)^(1/2)*(1+Comparativo[i-1,]/100)-1)*100
     }
   }
 Comparativo_inverso = as.data.frame(Comparativo_inverso)

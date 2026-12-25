@@ -1349,8 +1349,8 @@ save(Until_Date, file="~/Until_Date.rda")
 }
 load('~/ANNt_Prob.rda')
 Plot_Returns_Annualized_Horizon(ANNt_Prob=ANNt_Prob)
-Plot_Cumulative_Returns_Horizon(From_Date='',Until_Date='', ANNt_Prob=ANNt_Prob)
-Portfolio_backtesting_Inv('', '', ANNt_Prob=ANNt_Prob)
+Plot_Cumulative_Returns_Horizon(From_Date='',Until_Date='', ANNt_Prob=ANNt_Prob[1])
+Portfolio_backtesting_Inv('', '', ANNt_Prob=ANNt_Prob[1])
 ###############################################################################
 Cost_transactions(Cost=Cost, ANNt_Prob=ANNt_Prob[1])
 Concentration_Diversification(

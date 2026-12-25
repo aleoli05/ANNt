@@ -212,6 +212,26 @@ Assets_series_Rus_2 <- function(Tickers, RM, Initial_Date, Final_Date, Periodici
 
   scenario.set <- scenario.set[apply(scenario.set,1,
                                      function(x) all(!0)),]
+  # Percorre todas as colunas do data.frame
+  for (j in seq_along(scenario.set)) {
+    # Identifica as linhas com valor menor que -1 (ignorando NA)
+    idx <- which(!is.na(scenario.set[[j]]) & scenario.set[[j]] < -1)
+
+    for (i in idx) {
+      # Garante que existe linha anterior (t - 1)
+      if (i > 1) {
+        val_anterior <- scenario.set[[j]][i - 1]
+
+        # Substitui na linha atual (t)
+        scenario.set[[j]][i] <- val_anterior
+
+        # Replica também na próxima linha (t + 1), se ela existir
+        if (i < nrow(scenario.set)) {
+          scenario.set[[j]][i + 1] <- val_anterior
+        }
+      }
+    }
+  }
   #View(scenario.set)
   Final_Date = rownames(as.data.frame(scenario.set)[nrow(scenario.set),])
   assets <- ncol(scenario.set)
