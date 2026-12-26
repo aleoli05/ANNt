@@ -171,6 +171,8 @@ Assets_series_Rus <- function(Tickers, RM, Initial_Date, Final_Date, Periodicity
 
   portfolio_observed=portfolioPrices
 
+  portfolioPrices <- as.matrix(portfolioPrices)
+  portfolio_observed <- as.matrix(portfolio_observed)
   # Substitua 'precos' pelo nome da sua matriz
   for (j in seq_len(ncol(portfolioPrices))) {
     # Percorre da linha 2 até a última linha, comparando t com t - 1

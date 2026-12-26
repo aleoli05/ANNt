@@ -364,7 +364,8 @@ if (x==1) {
  RM <- tickers[1]
   colnames(portfolioPrices)[1] <- RM
   colnames(portfolio_observed)[1] <- RM
-
+  portfolioPrices <- as.matrix(portfolioPrices)
+  portfolio_observed <- as.matrix(portfolio_observed)
   # Substitua 'precos' pelo nome da sua matriz
   for (j in seq_len(ncol(portfolioPrices))) {
     # Percorre da linha 2 até a última linha, comparando t com t - 1
