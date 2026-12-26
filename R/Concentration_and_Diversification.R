@@ -234,7 +234,7 @@ analyze_portfolio_from_df <- function(Portfolio_name, df_weights = NULL,
 # ==============================================================================
 if(ANNt_Prob[1]=='No'){
 Concentration_Diversification <- rbind(
-  analyze_portfolio_from_df(Bench_mark,   NULL,           ret_proxy40,     vol_proxy40,     vol_proxy40, fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut, is_benchmark = TRUE)$summary,
+  analyze_portfolio_from_df(Bench_mark,    NULL,                        Comparativo_RETORNOS_Horizon_Anual[,1], Comparativo_Volatility_Horizon_Anual[,1],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut, is_benchmark = TRUE)$summary,
   analyze_portfolio_from_df("Markowitz",   Weights_MKW_Horizon,         Comparativo_RETORNOS_Horizon_Anual[,2], Comparativo_Volatility_Horizon_Anual[,2],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut)$summary,
   analyze_portfolio_from_df("Sharpe",      Weights_Sharpe_Horizon,      Comparativo_RETORNOS_Horizon_Anual[,3], Comparativo_Volatility_Horizon_Anual[,3],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut)$summary,
   analyze_portfolio_from_df("MF_EQ",       Weights_MF_EQ_Horizon,       Comparativo_RETORNOS_Horizon_Anual[,4], Comparativo_Volatility_Horizon_Anual[,4],Comparativo_Volatility_Horizon_Anual[,1], fixed_n=Fixed_N, hhi_cut=HHI_Cut, rrr_cut = RRR_Cut)$summary,
