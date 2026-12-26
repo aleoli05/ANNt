@@ -1355,7 +1355,7 @@ Portfolio_backtesting_Inv('', '', ANNt_Prob=ANNt_Prob[1])
 Cost_transactions(Cost=Cost, ANNt_Prob=ANNt_Prob[1])
 Concentration_Diversification(
   Bench_mark=RM,
-  Fixed_N=lenght(Tickers),
+  Fixed_N=length(Tickers),
   HHI_Cut=HHI_Cut,
   RRR_Cut=RRR_Cut,
   ANNt_Prob=ANNt_Prob[1]

@@ -365,6 +365,43 @@ if (x==1) {
   colnames(portfolioPrices)[1] <- RM
   colnames(portfolio_observed)[1] <- RM
 
+  # Substitua 'precos' pelo nome da sua matriz
+  for (j in seq_len(ncol(portfolioPrices))) {
+    # Percorre da linha 2 até a última linha, comparando t com t - 1
+    for (i in 2:nrow(portfolioPrices)) {
+      p_anterior <- portfolioPrices[i - 1, j]
+      p_atual    <- portfolioPrices[i, j]
+
+      # Verifica se não há NA e se o preço anterior é diferente de zero
+      if (!is.na(p_anterior) && !is.na(p_atual) && p_anterior != 0) {
+        variacao <- (p_atual - p_anterior) / p_anterior
+
+        # Se caiu mais de 98% (variação < -0.98)
+        if (variacao < -0.98) {
+          portfolioPrices[i, j] <- p_atual * 100
+        }
+      }
+    }
+  }
+
+  # Substitua 'precos' pelo nome da sua matriz
+  for (j in seq_len(ncol(portfolio_observed))) {
+    # Percorre da linha 2 até a última linha, comparando t com t - 1
+    for (i in 2:nrow(portfolio_observed)) {
+      p_anterior <- portfolio_observed[i - 1, j]
+      p_atual    <- portfolio_observed[i, j]
+
+      # Verifica se não há NA e se o preço anterior é diferente de zero
+      if (!is.na(p_anterior) && !is.na(p_atual) && p_anterior != 0) {
+        variacao <- (p_atual - p_anterior) / p_anterior
+
+        # Se caiu mais de 98% (variação < -0.98)
+        if (variacao < -0.98) {
+          portfolio_observed[i, j] <- p_atual * 100
+        }
+      }
+    }
+  }
 
   # Calculate Returns: Daily RoC
 
