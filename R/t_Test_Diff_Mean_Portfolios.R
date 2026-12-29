@@ -16,19 +16,23 @@
 #' Treynor - Treynor Ratio;
 #' Select_Arch_RCum - Select ANN's architecture.
 #'@param Model 1 or 2 with or witout significance
+#'@param Type_Test "t-Test", "Wilcox", or "NeweyWest. The "t-Test" is the standard.
 #'
 #'@param Ratio2 Standard is NULL. If informed, can assume the metrics to analysis.
 #'@examples
 #' t_Test_Diff_Mean_Portfolios(Ratio="Treynor", Ratio2="Var", Model=1)
 
 #'@export
-t_Test_Diff_Mean_Portfolios<-function(Ratio="Annualized_Returns", Ratio2="", Model=1){
+t_Test_Diff_Mean_Portfolios<-function(Ratio="Annualized_Returns", Ratio2="", Model=1, Type_Test='t-Test'){
 
   ################################################################################
   # Graphic Annualized Returns
   library(writexl)
   library(stringr)
   library(dplyr)
+  library(PeerPerformance)
+  library(sandwich)
+  library(lmtest)
   Dados_teste=NULL
   if(Ratio=="RCum"){
     load('~/Comparativo_RCum_Horizon_Anual.rda')
@@ -147,17 +151,62 @@ t_Test_Diff_Mean_Portfolios<-function(Ratio="Annualized_Returns", Ratio2="", Mod
     colnames(Comparativo_t_test)=col_names
     rownames(Comparativo_t_test)=colnames(Dados_teste)
 
-
+    if (Type_Test=='t-Test'){
     for (i in (1:(ncol(Dados_teste)))){
       for (j in (1:ncol(Dados_teste))){
-        if(i<=j){
-          Comparativo_t_test[j,i]=t.test(Dados_teste[,i],Dados_teste[,j])$p.value
+        if (i == j) {
+          Comparativo_t_test[j, i] <- 1
+        } else if(i<j){
+          Comparativo_t_test[j,i]=t.test(Dados_teste[,i],Dados_teste[,j], paired=TRUE)$p.value
          } else {
-          Comparativo_t_test[j,i]=t.test(Dados_teste2[,i],Dados_teste2[,j])$p.value
+          Comparativo_t_test[j,i]=t.test(Dados_teste2[,i],Dados_teste2[,j], paired=TRUE)$p.value
         }
 
       }
     }
+    }
+    if (Type_Test=='Wilcox'){
+      for (i in (1:(ncol(Dados_teste)))){
+        for (j in (1:ncol(Dados_teste))){
+          if (i == j) {
+            Comparativo_t_test[j, i] <- 1
+          } else if(i<j){
+            Comparativo_t_test[j,i]=wilcox.test(Dados_teste[,i],Dados_teste[,j], paired=TRUE)$p.value
+          } else {
+            Comparativo_t_test[j,i]=wilcox.test(Dados_teste2[,i],Dados_teste2[,j], paired=TRUE)$p.value
+          }
+
+        }
+      }
+    }
+
+    if (Type_Test=='NeweyWest'){
+      for (i in (1:(ncol(Dados_teste)))){
+        for (j in (1:ncol(Dados_teste))){
+          if (i == j) {
+            Comparativo_t_test[j, i] <- 1
+          } else if(i<j){
+            diff_ratio <- Dados_teste[,i] - Dados_teste[,j]
+            modelo <- lm(diff_ratio ~ 1, na.action = na.omit)
+            vcov_nw <- NeweyWest(modelo, lag = NULL, prewhite = FALSE)
+            teste_nw <- coeftest(modelo, vcov. = vcov_nw)
+            pval_nw <- teste_nw[1, "Pr(>|t|)"]
+            Comparativo_t_test[j,i]= pval_nw
+          } else {
+            diff_ratio <- Dados_teste2[,i] - Dados_teste2[,j]
+            modelo <- lm(diff_ratio ~ 1, na.action = na.omit)
+            vcov_nw <- NeweyWest(modelo, lag = NULL, prewhite = FALSE)
+            teste_nw <- coeftest(modelo, vcov. = vcov_nw)
+            pval_nw <- teste_nw[1, "Pr(>|t|)"]
+            Comparativo_t_test[j,i]= pval_nw
+          }
+
+        }
+      }
+    }
+
+
+
     Comparativo_t_test[is.nan(Comparativo_t_test)]=NA
     Comparativo_t_test[Comparativo_t_test=="NaN"]=NA
     options(scipen=999)
@@ -185,11 +234,19 @@ if (Model==2){
   colnames(Comparativo_t_test)=Insert
   rownames(Comparativo_t_test)=colnames(Dados_teste)
 
-
+  if(Type_Test=='t-Test'){
     for (i in (1:(ncol(Dados_teste)))){
     for (j in (1:ncol(Dados_teste))){
-      if(i<=j){
-        Comparativo_t_test[j,i*2-1]=t.test(Dados_teste[,i],Dados_teste[,j])$p.value
+      if (i == j) {
+        Comparativo_t_test[j, i * 2 - 1] <- 1
+      } else if(i<j){
+        diff_ratio <- Dados_teste[,i] - Dados_teste[,j]
+        modelo <- lm(diff_ratio ~ 1, na.action = na.omit)
+        vcov_nw <- NeweyWest(modelo, lag = NULL, prewhite = FALSE)
+        teste_nw <- coeftest(modelo, vcov. = vcov_nw)
+        pval_nw <- teste_nw[1, "Pr(>|t|)"]
+        Comparativo_t_test[j,i]= pval_nw
+        Comparativo_t_test[j,i*2-1]= pval_rw
         if (Comparativo_t_test[j,i*2-1]<0.1){
           Comparativo_t_test[j,i*2]=0.1
         }
@@ -201,7 +258,13 @@ if (Model==2){
         }
 
       } else {
-        Comparativo_t_test[j,i*2-1]=t.test(Dados_teste2[,i],Dados_teste2[,j])$p.value
+        diff_ratio <- Dados_teste2[,i] - Dados_teste2[,j]
+        modelo <- lm(diff_ratio ~ 1, na.action = na.omit)
+        vcov_nw <- NeweyWest(modelo, lag = NULL, prewhite = FALSE)
+        teste_nw <- coeftest(modelo, vcov. = vcov_nw)
+        pval_nw <- teste_nw[1, "Pr(>|t|)"]
+        Comparativo_t_test[j,i]= pval_nw
+        Comparativo_t_test[j,i*2-1]= pval_rw
         if (Comparativo_t_test[j,i*2-1]<0.1){
           Comparativo_t_test[j,i*2]=0.1
         }
@@ -215,7 +278,82 @@ if (Model==2){
       }
 
     }
+    }
   }
+
+   if(Type_Test=='Wilcox'){
+
+      for (i in (1:(ncol(Dados_teste)))){
+        for (j in (1:ncol(Dados_teste))){
+          if (i == j) {
+            Comparativo_t_test[j, i * 2 - 1] <- 1
+          } else if(i<j){
+            Comparativo_t_test[j,i*2-1]=wilcox.test(Dados_teste[,i],Dados_teste[,j], paired=TRUE)$p.value
+            if (Comparativo_t_test[j,i*2-1]<0.1){
+              Comparativo_t_test[j,i*2]=0.1
+            }
+            if (Comparativo_t_test[j,i*2-1]<0.05){
+              Comparativo_t_test[j,i*2]=0.05
+            }
+            if (Comparativo_t_test[j,i*2-1]<0.01){
+              Comparativo_t_test[j,i*2]=0.01
+            }
+
+          } else {
+            Comparativo_t_test[j,i*2-1]=wilcox.test(Dados_teste[,i],Dados_teste[,j], paired=TRUE)$p.value
+            if (Comparativo_t_test[j,i*2-1]<0.1){
+              Comparativo_t_test[j,i*2]=0.1
+            }
+            if (Comparativo_t_test[j,i*2-1]<0.05){
+              Comparativo_t_test[j,i*2]=0.05
+            }
+            if (Comparativo_t_test[j,i*2-1]<0.01){
+              Comparativo_t_test[j,i*2]=0.01
+            }
+
+          }
+
+        }
+      }
+   }
+
+  if(Type_Test=='NeweyWest'){
+
+    for (i in (1:(ncol(Dados_teste)))){
+      for (j in (1:ncol(Dados_teste))){
+        if (i == j) {
+          Comparativo_t_test[j, i * 2 - 1] <- 1
+        } else if(i<j){
+          Comparativo_t_test[j,i*2-1]=wilcox.test(Dados_teste[,i],Dados_teste[,j], paired=TRUE)$p.value
+          if (Comparativo_t_test[j,i*2-1]<0.1){
+            Comparativo_t_test[j,i*2]=0.1
+          }
+          if (Comparativo_t_test[j,i*2-1]<0.05){
+            Comparativo_t_test[j,i*2]=0.05
+          }
+          if (Comparativo_t_test[j,i*2-1]<0.01){
+            Comparativo_t_test[j,i*2]=0.01
+          }
+
+        } else {
+          Comparativo_t_test[j,i*2-1]=wilcox.test(Dados_teste[,i],Dados_teste[,j], paired=TRUE)$p.value
+          if (Comparativo_t_test[j,i*2-1]<0.1){
+            Comparativo_t_test[j,i*2]=0.1
+          }
+          if (Comparativo_t_test[j,i*2-1]<0.05){
+            Comparativo_t_test[j,i*2]=0.05
+          }
+          if (Comparativo_t_test[j,i*2-1]<0.01){
+            Comparativo_t_test[j,i*2]=0.01
+          }
+
+        }
+
+      }
+    }
+  }
+
+
   Comparativo_t_test[is.nan(Comparativo_t_test)]=NA
   Comparativo_t_test[Comparativo_t_test=="NaN"]=NA
   options(scipen=999)

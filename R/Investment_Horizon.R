@@ -859,15 +859,27 @@ if(ANNt_Prob[1]=='Yes'){
   Weights_Investment_Horizon(Portfolio='ANNt_MAX')
   Weights_Investment_Horizon(Portfolio='ANNt_PROB')
 }
-t_Test_Diff_Mean_Portfolios(Ratio="Sortino", Ratio2="Var", Model=1)
-t_Test_Diff_Mean_Portfolios(Ratio="RCum", Ratio2="Annualized_Volatility", Model=1)
-t_Test_Diff_Mean_Portfolios(Ratio="Annualized_Returns", Ratio2="Var", Model=1)
-t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=1)
-t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=2)
-t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=1)
-t_Test_Diff_Mean_Portfolios(Ratio="Alpha", Ratio2="Beta", Model=1)
-t_Test_Diff_Mean_Portfolios(Ratio="Treynor", Ratio2="CVar", Model=1)
-t_Test_Diff_Mean_Portfolios(Ratio="Rm", Ratio2="CVar", Model=1)
+t_Test_Diff_Mean_Portfolios(Ratio="Sortino", Ratio2="Var", Model=1,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="RCum", Ratio2="Annualized_Volatility", Model=1,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="Annualized_Returns", Ratio2="Var", Model=1,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=1,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=2,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=1,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="Alpha", Ratio2="Beta", Model=1,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="Treynor", Ratio2="CVar", Model=1,
+                            Type_Test='NeweyWest')
+t_Test_Diff_Mean_Portfolios(Ratio="Rm", Ratio2="CVar", Model=1,
+                            Type_Test='NeweyWest')
+
+t_Sharpe_Ledoit_Wolf_Portfolios(Model=1)
+
 Plot_Ratio_Horizon(Ratio="Annualized_Returns")
 Plot_Ratio_Horizon(Ratio="Annualized_Volatility")
 Plot_Ratio_Horizon(Ratio="Rm")
