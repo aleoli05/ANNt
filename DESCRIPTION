@@ -26,3 +26,4 @@ AdditionalRepositories:
     http://R-Forge.R-project.org
 Collation: Please cite as: OLIVEIRA, A. S.; CERETTA, P. S. ANNt Package for R. https://github.com/aleoli05/ANNt  
 Config/roxygen2/version: 8.1.2
+RoxygenNote: 7.3.2
