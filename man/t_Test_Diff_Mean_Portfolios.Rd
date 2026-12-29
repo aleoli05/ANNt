@@ -7,7 +7,8 @@
 t_Test_Diff_Mean_Portfolios(
   Ratio = "Annualized_Returns",
   Ratio2 = "",
-  Model = 1
+  Model = 1,
+  Type_Test = "t-Test"
 )
 }
 \arguments{
@@ -28,6 +29,8 @@ Select_Arch_RCum - Select ANN's architecture.}
 \item{Ratio2}{Standard is NULL. If informed, can assume the metrics to analysis.}
 
 \item{Model}{1 or 2 with or witout significance}
+
+\item{Type_Test}{"t-Test", "Wilcox", or "NeweyWest. The "t-Test" is the standard.}
 }
 \description{
 Analyse the difference of means portfolio´s returns. Return p-value.
