@@ -45,7 +45,8 @@ Investment_Horizon(
   Delay = "No",
   Cost = 0,
   HHI_Cut = 0.15,
-  RRR_Cut = 1.222
+  RRR_Cut = 1.222,
+  Type_Test = "NeweyWest"
 )
 }
 \arguments{
@@ -145,6 +146,8 @@ or "No". "No" is the standard.}
 \item{Cost}{Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.}
 
 \item{RRR_Cut}{is the cut number to determine the diversification}
+
+\item{Type_Test}{"t-Test", "Wilcox", or "NeweyWest". The "NeweyWest" is the standard.}
 
 \item{Initial_Date_Training}{Training series start Date.}
 

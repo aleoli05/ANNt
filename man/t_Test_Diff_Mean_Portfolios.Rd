@@ -30,7 +30,7 @@ Select_Arch_RCum - Select ANN's architecture.}
 
 \item{Model}{1 or 2 with or witout significance}
 
-\item{Type_Test}{"t-Test", "Wilcox", or "NeweyWest. The "t-Test" is the standard.}
+\item{Type_Test}{"t-Test", "Wilcox", or "NeweyWest". The "t-Test" is the standard.}
 }
 \description{
 Analyse the difference of means portfolio´s returns. Return p-value.

@@ -16,7 +16,7 @@
 #' Treynor - Treynor Ratio;
 #' Select_Arch_RCum - Select ANN's architecture.
 #'@param Model 1 or 2 with or witout significance
-#'@param Type_Test "t-Test", "Wilcox", or "NeweyWest. The "t-Test" is the standard.
+#'@param Type_Test "t-Test", "Wilcox", or "NeweyWest". The "t-Test" is the standard.
 #'
 #'@param Ratio2 Standard is NULL. If informed, can assume the metrics to analysis.
 #'@examples

@@ -67,6 +67,7 @@
 #' @param Cost Percentual of cost transactions consider. This number will be multiplied for 2 because we need sell and buy.
 #' @param HHi_Cut is the cut number to determine the Concentration (HH Index)
 #' @param RRR_Cut is the cut number to determine the diversification
+#' @param Type_Test "t-Test", "Wilcox", or "NeweyWest". The "NeweyWest" is the standard.
 #'
 #' @author Alexandre Silva de Oliveira
 #' @examples
@@ -156,7 +157,8 @@ Investment_Horizon <- function(Tickers,
                                Delay='No',
                                Cost=0,
                                HHI_Cut=0.15,
-                               RRR_Cut=1.222
+                               RRR_Cut=1.222,
+                               Type_Test='NeweyWest'
                                )
 {
   ydev=dev.list()
@@ -860,23 +862,23 @@ if(ANNt_Prob[1]=='Yes'){
   Weights_Investment_Horizon(Portfolio='ANNt_PROB')
 }
 t_Test_Diff_Mean_Portfolios(Ratio="Sortino", Ratio2="Var", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="RCum", Ratio2="Annualized_Volatility", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="Annualized_Returns", Ratio2="Var", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=2,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="Sharpe", Ratio2="Var", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="Alpha", Ratio2="Beta", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="Treynor", Ratio2="CVar", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 t_Test_Diff_Mean_Portfolios(Ratio="Rm", Ratio2="CVar", Model=1,
-                            Type_Test='NeweyWest')
+                            Type_Test=Type_Test)
 
 t_Sharpe_Ledoit_Wolf_Portfolios(Model=1)
 
